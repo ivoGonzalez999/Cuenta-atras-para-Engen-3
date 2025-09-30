@@ -11,45 +11,29 @@
     <p id="cuenta-regresiva" style="font-size: 2em; font-weight: bold;"></p>
 
     <script>
-        // Establecer la fecha a la que queremos llegar: Sábado 4 de Octubre
-        // La fecha se establece al inicio del día (medianoche 00:00:00) para el cálculo.
-        // NOTA: JavaScript usa el mes 0 para enero, 1 para febrero, etc., por lo que octubre es el mes 9.
-        // Usamos el formato 'Año-Mes-DíaTHora:Minuto:Segundo' para una mejor compatibilidad y precisión,
-        // usando el año actual (2025, si estamos a 30 de septiembre de 2025). 
-        // Si el año es diferente, DEBES cambiarlo aquí. Para el ejemplo, usaremos 2025.
         const FECHA_FINAL = new Date("October 4, 2025 00:00:00").getTime();
-
-        // Función para actualizar el contador
+        
         function actualizarCuentaAtras() {
-            // Obtener la fecha y hora de HOY
             const ahora = new Date().getTime();
-
-            // Encontrar la distancia entre HOY y la fecha final
             const distancia = FECHA_FINAL - ahora;
-
-            // Cálculos de tiempo para días, horas, minutos y segundos
             const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
             const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
             const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
-
-            // Mostrar el resultado en el elemento con id="cuenta-regresiva"
             document.getElementById("cuenta-regresiva").innerHTML = 
                 `${dias}d ${horas}h ${minutos}m ${segundos}s`;
-
-            // Si la cuenta atrás ha terminado, mostrar un mensaje
+            
             if (distancia < 0) {
                 clearInterval(intervalo);
                 document.getElementById("cuenta-regresiva").innerHTML = "¡EL DÍA HA LLEGADO!";
             }
         }
 
-        // Ejecutar la función cada 1 segundo (1000 milisegundos)
         const intervalo = setInterval(actualizarCuentaAtras, 1000);
 
-        // Llamar a la función al inicio para evitar un retraso de 1 segundo en la visualización
         actualizarCuentaAtras();
     </script>
 
 </body>
+
 </html>
